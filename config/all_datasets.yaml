@@ -1,0 +1,68 @@
+common:
+  data_root: "/data/yourdataroot/"
+  batch_size: 6
+  backbone: "resnet50"
+  shot: 1
+  lr: 0.0001
+  episode: 12000
+  snapshot: 1200
+  seed: 0
+  sam_type: "vit_b"
+  ckpt: "/pretrained/sam_vit_b_01ec64.pth"
+  fuse_method: "entropy"
+  refine: true
+  post_refine: false
+  frequency: ture
+  alpha: 0
+  positive_point: 0
+  negative_point: 0
+
+pascal:
+  weight: 0.3
+  sigma: 10
+
+deepglobe:
+  lr: 0.003
+  #AFM
+  weight: 0
+  #Gaussain Adapter
+  sigma: 30
+  #SAM refiner
+  alpha: 0.3
+  positive_point: 8
+  negative_point: 0
+
+isic:
+  lr: 0.0001
+  #AFM
+  weight: 0.5
+  #Gaussain Adapter
+  sigma: 10
+  #SAM refiner
+  alpha: 0.5
+  positive_point: 10
+  negative_point: 30
+
+fss:
+  lr: 0.003
+  #finetune lr 0.0003
+  #AFM
+  weight: 0.3
+  #Gaussain Adapter
+  sigma: 10
+  #SAM refiner
+  alpha: 0.6
+  positive_point: 10
+  negative_point: 30
+
+lung:
+  lr: 0.001
+  #finetune lr 0.003
+  #AFM
+  weight: 0.3
+  #Gaussain Adapter
+  sigma: 30
+  #SAM refiner
+  alpha: 0.9
+  positive_point: 10
+  negative_point: 30
